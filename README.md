@@ -8,7 +8,7 @@ La página está pensada para presentar el negocio, explicar servicios, generar 
 
 Durante la preparación no se ha confirmado públicamente una ficha única y fiable de **Barbería Valencia Barber Shop** con dirección, teléfono, horario, Instagram o enlace de reserva.
 
-Por eso, los datos sensibles están centralizados en `app/page.tsx` y aparecen como pendientes hasta que el propietario los confirme.
+Por eso, los datos sensibles están centralizados en `data/business.ts` y aparecen como pendientes hasta que el propietario los confirme.
 
 ```ts
 const BUSINESS_NAME = "Barbería Valencia Barber Shop";
@@ -18,6 +18,7 @@ const WHATSAPP_URL = ""; // Ejemplo: "https://wa.me/34XXXXXXXXX"
 const INSTAGRAM_URL = ""; // Pendiente de confirmar
 const GOOGLE_MAPS_URL = ""; // Pendiente de confirmar
 const OPENING_HOURS = ""; // Pendiente de confirmar
+const BOOKING_URL = ""; // Sistema externo de reservas, si existe
 ```
 
 ## Requisitos
@@ -84,28 +85,45 @@ app/
   page.tsx        Landing page completa
 components/
   AnimatedSection.tsx  Animaciones suaves de secciones
+  Header.tsx           Navegación sticky
+  Hero.tsx             Hero principal
+  ServicesSection.tsx  Servicios editables
+  ExperienceSection.tsx Experiencia del cliente
+  AboutSection.tsx     Sobre nosotros
   GallerySection.tsx   Tarjetas interactivas de la galería
   GalleryModal.tsx     Lightbox/modal de galería
+  ProductsSection.tsx  Productos recomendados
+  ReviewsSection.tsx   Reseñas
+  LocationSection.tsx  Ubicación y contacto
+  FinalCTA.tsx         Llamada final a reserva
+  Footer.tsx           Pie de página
 data/
+  business.ts      Datos editables del negocio
+  services.ts      Servicios
   gallery.ts       Categorías e imágenes editables
+  products.ts      Productos recomendados
+  reviews.ts       Reseñas placeholder
 public/
   gallery/         Imágenes locales reemplazables
 ```
 
-En `app/page.tsx` están los bloques principales:
+En `app/page.tsx` se compone la página con estas secciones:
 
+- `Header`
 - `Hero`
-- `Services`
-- `WhyChooseUs`
-- `Reviews`
-- `Gallery`
-- `Location`
-- `CTA`
+- `ServicesSection`
+- `ExperienceSection`
+- `AboutSection`
+- `GallerySection`
+- `ProductsSection`
+- `ReviewsSection`
+- `LocationSection`
+- `FinalCTA`
 - `Footer`
 
 ## Editar datos del negocio
 
-Abre `app/page.tsx` y cambia las constantes iniciales:
+Abre `data/business.ts` y cambia las constantes iniciales:
 
 ```ts
 const ADDRESS = "Calle ejemplo, 1, Laguna de Duero";
@@ -114,18 +132,20 @@ const WHATSAPP_URL = "https://wa.me/34600000000";
 const INSTAGRAM_URL = "https://www.instagram.com/usuario";
 const GOOGLE_MAPS_URL = "https://maps.google.com/?q=...";
 const OPENING_HOURS = "Lunes a viernes: 10:00-20:00. Sábado: 10:00-14:00.";
+const BOOKING_URL = "";
 ```
 
 Si algún dato no está confirmado, déjalo vacío. La web mostrará “Pendiente de confirmar”.
 
 ## Conectar botones de reserva
 
-Los botones **Reservar cita** y **Pedir cita ahora** usan esta prioridad:
+Los botones de reserva usan esta prioridad:
 
-1. `WHATSAPP_URL`
-2. `INSTAGRAM_URL`
-3. `PHONE`
-4. Sección de contacto de la página
+1. `BOOKING_URL`
+2. `WHATSAPP_URL`
+3. `INSTAGRAM_URL`
+4. `PHONE`
+5. Sección de reserva de la página
 
 Para enlazar a WhatsApp, usa este formato:
 

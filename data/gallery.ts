@@ -31,6 +31,25 @@ export const galleryCategories: GalleryCategory[] = [
     ]
   },
   {
+    id: "degradados",
+    title: "Degradados",
+    subtitle: "Fades limpios, transiciones suaves y contornos precisos",
+    images: [
+      {
+        src: "/gallery/degradado-1.jpg",
+        alt: "Degradado limpio preparado como imagen reemplazable"
+      },
+      {
+        src: "/gallery/degradado-2.jpg",
+        alt: "Fade moderno preparado como imagen de muestra"
+      },
+      {
+        src: "/gallery/degradado-3.jpg",
+        alt: "Transición precisa preparada para sustituir por foto real"
+      }
+    ]
+  },
+  {
     id: "barba",
     title: "Barba y perfilado",
     subtitle: "Contornos limpios, barba cuidada y acabado definido",

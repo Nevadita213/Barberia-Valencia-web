@@ -16,8 +16,8 @@ function SectionHeader() {
         Trabajos listos para enseñar
       </h2>
       <p className="mt-4 text-base leading-7 text-zinc-300">
-        Galería preparada para mostrar cortes reales, barba, interior del local y
-        transformaciones cuando el negocio añada sus fotos.
+        Una galería preparada para mostrar trabajos reales del local: cortes,
+        degradados, barba, interior y transformaciones.
       </p>
     </div>
   );
@@ -42,7 +42,7 @@ export function GallerySection() {
     <section id="galeria" className="bg-ink px-5 py-20 sm:px-8 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <SectionHeader />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {galleryCategories.map((category, index) => (
             <motion.div
               key={category.id}
